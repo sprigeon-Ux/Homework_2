@@ -1,0 +1,49 @@
+const form = document.querySelector("#contact-form");
+
+if (form) {
+  const fields = [
+    { input: document.querySelector("#name"), error: document.querySelector("#name-error"), valid: value => value.trim().length > 0 },
+    { input: document.querySelector("#email"), error: document.querySelector("#email-error"), valid: value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) },
+    { input: document.querySelector("#message"), error: document.querySelector("#message-error"), valid: value => value.trim().length > 0 }
+  ];
+
+  function validateField(field) {
+    const isValid = field.valid(field.input.value);
+    field.input.setAttribute("aria-invalid", String(!isValid));
+    field.error.hidden = isValid;
+    return isValid;
+  }
+
+  fields.forEach(field => {
+    field.input.addEventListener("input", () => {
+      validateField(field);
+    });
+    field.input.addEventListener("blur", () => validateField(field));
+  });
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const results = fields.map(validateField);
+    const status = document.querySelector("#form-status");
+
+    if (results.every(Boolean)) {
+      // Success branch
+      if (status) {
+        status.textContent = "The form looks good. This demo does not send messages because no form service is connected.";
+      }
+      form.reset();
+      fields.forEach(field => {
+        field.input.removeAttribute("aria-invalid");
+        field.error.hidden = true;
+      });
+    } else {
+      // Error handling branch
+      if (status) {
+        status.textContent = "Please correct the highlighted fields and try again.";
+      }
+      const firstInvalidIndex = results.findIndex(valid => !valid);
+      if (firstInvalidIndex !== -1) {
+        fields[firstInvalidIndex].input.focus();
+      }
+    }
+}
