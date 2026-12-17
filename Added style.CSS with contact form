@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Homework 8 | Form Validation</title>
+	<style>
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: Arial, sans-serif;
+	background-color: #f0f7fc;
+	color: #333;
+	line-height: 1.6;
+}
+
+header {
+	background-color: #315b78;
+	color: white;
+	text-align: center;
+	padding: 32px 16px;
+}
+
+main {
+	max-width: 700px;
+	width: 90%;
+	margin: 32px auto;
+}
+
+form,
+.api-section {
+	background-color: white;
+	padding: 24px;
+	margin-bottom: 24px;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.form-group {
+	margin-bottom: 24px;
+}
+
+label {
+	display: block;
+	font-weight: bold;
+	margin-bottom: 8px;
+}
+
+input,
+textarea {
+	width: 100%;
+	padding: 12px;
+	border: 1px solid #aaa;
+	border-radius: 6px;
+	font-size: 16px;
+	font-family: Arial, sans-serif;
+}
+
+input:focus,
+textarea:focus {
+	outline: 2px solid #315b78;
+	border-color: #315b78;
+}
+
+button {
+	background-color: #315b78;
+	color: white;
+	padding: 12px 24px;
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 16px;
+}
+
+button:hover {
+	background-color: #23445b;
+}
+
+.error {
+	display: block;
+	color: #c62828;
+	font-size: 14px;
+	margin-top: 4px;
+}
+
+#successMessage {
+	color: #18743a;
+	font-weight: bold;
+}
+
+.api-section h2 {
+	color: #315b78;
+}
+
+#adviceResult {
+	font-weight: bold;
+	margin-top: 16px;
+}
+
+footer {
+	background-color: #315b78;
+	color: white;
+	text-align: center;
+	padding: 16px;
+}
+
+/* Tablet */
+@media screen and (max-width: 768px) {
+	main {
+		width: 92%;
+	}
+}
+
+/* Mobile */
+@media screen and (max-width: 480px) {
+	header {
+		padding: 24px 16px;
+	}
+
+	form,
+	.api-section {
+		padding: 16px;
+	}
+
+	button {
+		width: 100%;
+	}
+}
+	</style>
+</head>
+<body>
+	<header>
+		<h1>Contact Form</h1>
+		<p>Welcome to my form validation project!</p>
+	</header>
+	<main>
+		<section class="form-section">
+			<h2>Contact Me</h2>
+			<p>Please fill out all the fields below.</p>
+			<form id="contactForm" novalidate>
+				<div class="form-group">
+					<label for="name">Full Name</label>
+					<input type="text" id="name" name="name" placeholder="Enter your full name" required>
+					<small id="nameError" class="error"></small>
+				</div>
+				<div class="form-group">
+					<label for="email">Email Address</label>
+					<input type="email" id="email" name="email" placeholder="Enter your email" required>
+					<small id="emailError" class="error"></small>
+				</div>
+				<div class="form-group">
+					<label for="phone">Phone Number</label>
+					<input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+					<small id="phoneError" class="error"></small>
+				</div>
+				<div class="form-group">
+					<label for="subject">Subject</label>
+					<input type="text" id="subject" name="subject" placeholder="Enter a subject" required>
+					<small id="subjectError" class="error"></small>
+				</div>
+				<div class="form-group">
+					<label for="message">Your Message</label>
+					<textarea id="message" name="message" rows="5" placeholder="Write your message" required></textarea>
+					<small id="messageError" class="error"></small>
+				</div>
+				<button type="submit">Submit Form</button>
+				<p id="successMessage" role="status" aria-live="polite"></p>
+			</form>
+		</section>
+		<section class="api-section">
+			<h2>Random Advice</h2>
+			<p>Click the button below to get a random piece of advice from a free public API.</p>
+			<button type="button" id="adviceButton">Get Advice</button>
+			<p id="adviceResult" aria-live="polite"></p>
+			<p id="apiError" class="error" role="alert"></p>
+		</section>
+	</main>
+	<footer>
+		<p>&copy; 2026 Prigeon Website. All rights reserved.</p>
+	</footer>
+	<script src="script.js"></script>
+</body>
+</html>
