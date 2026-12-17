@@ -1,0 +1,115 @@
+/* Basic page styling */
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: Arial, sans-serif;
+	background-color: lightblue;
+	color: #333;
+}
+
+header {
+	background-color: #315b78;
+	color: white;
+	text-align: center;
+	padding: 25px 15px;
+}
+
+header h1 {
+	margin-top: 0;
+}
+
+nav {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 20px;
+}
+
+nav a {
+	color: white;
+	text-decoration: none;
+	font-weight: bold;
+	padding: 8px;
+}
+
+nav a:hover {
+	text-decoration: underline;
+}
+
+/* Main responsive layout */
+main {
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 25px 15px;
+}
+
+.content-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.content-card {
+	background-color: white;
+	padding: 20px;
+	border-radius: 10px;
+	min-width: 0;
+}
+
+.content-card img {
+	display: block;
+	width: 100%;
+	max-width: 400px;
+	height: auto;
+	margin: 15px auto;
+}
+
+.food-card {
+	background-color: #e8f2f8;
+	padding: 12px;
+	margin: 12px 0;
+	border-radius: 8px;
+}
+
+footer {
+	background-color: #315b78;
+	color: white;
+	text-align: center;
+	padding: 15px;
+	margin-top: 20px;
+}
+
+/* Mobile: 320px to 600px */
+@media screen and (max-width: 600px) {
+	.content-grid {
+		grid-template-columns: 1fr;
+	}
+
+	nav {
+		flex-direction: column;
+		gap: 5px;
+	}
+
+	.content-card {
+		padding: 15px;
+	}
+}
+
+/* Tablet: 601px to 1199px */
+@media screen and (min-width: 601px) and (max-width: 1199px) {
+	.content-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* Desktop: 1200px and larger */
+@media screen and (min-width: 1200px) {
+	.content-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
