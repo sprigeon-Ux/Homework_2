@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prigeon Website | Projects</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>My Projects</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="about.html">About & Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>My Favorite Foods</h2>
+            <p>
+                This page shares some of my favorite foods.
+                Each card includes a short description.
+            </p>
+
+            <div class="food-grid">
+                <article class="food-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877"
+                        alt="A serving of crispy french fries"
+                    >
+                    <h3>French Fries</h3>
+                    <p>
+                        French fries are crispy on the outside
+                        and soft on the inside. They are a
+                        favorite snack or side dish.
+                    </p>
+                </article>
+
+                <article class="food-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1527477396000-e27163b481c2"
+                        alt="Chicken wings served on a plate"
+                    >
+                    <h3>Chicken Wings</h3>
+                    <p>
+                        Chicken wings can be prepared with
+                        different seasonings and sauces.
+                        They are great for sharing.
+                    </p>
+                </article>
+
+                <article class="food-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd"
+                        alt="Cheeseburger with lettuce and cheese"
+                    >
+                    <h3>Cheeseburgers</h3>
+                    <p>
+                        Cheeseburgers are made with a burger
+                        patty, cheese, and toppings served
+                        on a bun.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>What I Enjoy Learning</h2>
+            <p>
+                I enjoy learning about computers, websites,
+                and how technology works. Building this website
+                helps me practice HTML and CSS.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Prigeon Website. All rights reserved.</p>
+    </footer>
+</body>
+</html>
