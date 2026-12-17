@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Prigeon Website - Home</title>
+	<link rel="stylesheet" href="style.css">
+	<style>
+:root {
+	--navy: #172554;
+	--blue: #93C5FD;
+	--light-blue: #DBEAFE;
+	--white: #FFFFFF;
+	--light-gray: #EFF6FF;
+	--dark-text: #1E293B;
+}
+
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	background: var(--light-blue);
+	color: var(--dark-text);
+	font-family: "Open Sans", sans-serif;
+	line-height: 1.6;
+}
+h1, h2, h3 { color: var(--navy); font-family: "Poppins", sans-serif; }
+h1 { font-size: 32px; }
+h2 { font-size: 24px; }
+p { margin-bottom: 16px; }
+header {
+	background: var(--navy);
+	color: var(--white);
+	text-align: center;
+	padding: 32px 16px;
+}
+header h1 { color: var(--white); margin-top: 0; }
+nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; }
+nav a { color: var(--white); text-decoration: none; font-weight: 700; }
+nav a:hover { color: var(--blue); }
+main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+section {
+	background: var(--white);
+	padding: 24px;
+	margin-bottom: 24px;
+	border-radius: 12px;
+}
+#home, #foods, #about, #contact { scroll-margin-top: 16px; }
+#home img { display: block; max-width: 100%; height: auto; border-radius: 12px; margin: 24px 0; }
+a { color: #1D4ED8; }
+a:hover { color: var(--navy); }
+.content-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.content-card { margin-bottom: 0; }
+.food-card { background: var(--light-blue); padding: 24px; border: 2px solid var(--blue); border-radius: 12px; }
+.food-card h3 { color: var(--navy); }
+form { margin-top: 24px; }
+form > div { margin-bottom: 16px; }
+label { display: block; margin-bottom: 8px; font-weight: 700; }
+input, textarea {
+	width: 100%;
+	padding: 16px;
+	border: 1px solid var(--blue);
+	border-radius: 8px;
+	font: 16px "Open Sans", sans-serif;
+}
+textarea { min-height: 120px; resize: vertical; }
+input:focus, textarea:focus { outline: 2px solid var(--navy); }
+form span { display: block; color: #991B1B; font-size: 14px; }
+button {
+	background: var(--navy);
+	color: var(--white);
+	padding: 16px 24px;
+	border: 0;
+	border-radius: 8px;
+	font-size: 16px;
+	font-weight: 700;
+	cursor: pointer;
+}
+button:hover { background: #1E40AF; }
+footer { background: var(--navy); color: var(--white); text-align: center; padding: 24px; }
+footer p { margin: 0; }
+@media (max-width: 768px) {
+	main { padding: 16px; }
+	.content-grid { grid-template-columns: 1fr; }
+	nav { gap: 16px; }
+	h1 { font-size: 28px; }
+}
+@media (max-width: 480px) {
+	main { padding: 8px; }
+	section { padding: 16px; }
+	nav { flex-direction: column; gap: 16px; }
+	h1 { font-size: 24px; }
+	h2 { font-size: 20px; }
+	header { padding: 24px 16px; }
+}
+	</style>
+</head>
+<body>
+	<header>
+		<h1>Welcome to My Website</h1>
+		<nav aria-label="Main navigation">
+			<a href="#home">Home</a>
+			<a href="#foods">Favorite Foods</a>
+			<a href="#about">About Me</a>
+			<a href="#contact">Contact</a>
+		</nav>
+	</header>
+
+	<main>
+		<div class="content-grid">
+			<section id="home" class="content-card">
+				<h2>Welcome to My Web Development Page</h2>
+				<p>This is my very first web page in Web Development.</p>
+				<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3" alt="Laptop computer on a desk representing web development and technology">
+			</section>
+
+			<section id="foods" class="content-card">
+				<h2>My Top 3 Favorite Foods</h2>
+				<ol>
+					<li>French Fries</li>
+					<li>Chicken Wings</li>
+					<li>Cheeseburgers</li>
+				</ol>
+				<h3>My Favorite Food Recipes</h3>
+				<div class="food-card">
+					<h3>French Fries</h3>
+					<p>Cut potatoes into strips, season them, and cook until crispy.</p>
+				</div>
+				<div class="food-card">
+					<h3>Chicken Wings</h3>
+					<p>Season the chicken wings and bake or fry until fully cooked.</p>
+				</div>
+				<div class="food-card">
+					<h3>Cheeseburgers</h3>
+					<p>Cook the burger, add cheese, and enjoy with your favorite toppings.</p>
+				</div>
+			</section>
+
+			<section class="content-card">
+				<h2>My Favorite Website</h2>
+				<p>My favorite website is <a href="https://www.canva.com/">Canva</a>.</p>
+				<p>This paragraph includes <strong>bold</strong>, <em>italic</em>, and <u>underlined text</u>.</p>
+			</section>
+
+			<section id="about" class="content-card">
+				<h2>About Me</h2>
+				<p>My name is Shavon Prigeon. I am currently a student at Campus.edu. I am learning Web Development and Information Technology. I am a creative person who enjoys learning new things and expressing myself through art and music.</p>
+			</section>
+
+			<section id="contact" class="content-card">
+				<h2>Contact Me</h2>
+				<form id="contactForm" novalidate>
+					<div><label for="name">Name</label><input type="text" id="name" name="name"><span id="nameError" aria-live="polite"></span></div>
+					<div><label for="email">Email</label><input type="email" id="email" name="email"><span id="emailError" aria-live="polite"></span></div>
+					<div><label for="phone">Phone</label><input type="tel" id="phone" name="phone"><span id="phoneError" aria-live="polite"></span></div>
+					<div><label for="subject">Subject</label><input type="text" id="subject" name="subject"><span id="subjectError" aria-live="polite"></span></div>
+					<div><label for="message">Message</label><textarea id="message" name="message"></textarea><span id="messageError" aria-live="polite"></span></div>
+					<button type="submit">Send Message</button>
+					<p id="successMessage" role="status" aria-live="polite"></p>
+				</form>
+			</section>
+
+			<section class="content-card">
+				<h2>Need Some Advice?</h2>
+				<button type="button" id="adviceButton">Get Advice</button>
+				<p id="adviceResult" aria-live="polite"></p>
+				<p id="apiError" role="alert"></p>
+			</section>
+		</div>
+	</main>
+
+	<footer>
+		<p>Created by Shavon Prigeon</p>
+	</footer>
+	<script>
+		const form = document.getElementById("contactForm");
+		const fields = ["name", "email", "phone", "subject", "message"];
+
+		form.addEventListener("submit", function(event) {
+			event.preventDefault();
+			let isValid = true;
+			document.getElementById("successMessage").textContent = "";
+
+			fields.forEach(function(field) {
+				const input = document.getElementById(field);
+				const error = document.getElementById(field + "Error");
+				error.textContent = "";
+				if (input.value.trim() === "") {
+					error.textContent = "This field is required.";
+					isValid = false;
+				}
+			});
+
+			const email = document.getElementById("email");
+			const emailError = document.getElementById("emailError");
+			const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+			if (email.value.trim() !== "" && !emailPattern.test(email.value.trim())) {
+				emailError.textContent = "Please enter a valid email address.";
+				isValid = false;
+			}
+
+			const phone = document.getElementById("phone");
+			const phoneError = document.getElementById("phoneError");
+			const phonePattern = /^[0-9()+\-\s]{7,20}$/;
+			if (phone.value.trim() !== "" && !phonePattern.test(phone.value.trim())) {
+				phoneError.textContent = "Please enter a valid phone number.";
+				isValid = false;
+			}
+
+			if (isValid) {
+				document.getElementById("successMessage").textContent = "Your form was completed successfully!";
+				form.reset();
+			}
+		});
+
+		fields.forEach(function(field) {
+			const input = document.getElementById(field);
+			const error = document.getElementById(field + "Error");
+			input.addEventListener("input", function() {
+				error.textContent = "";
+				document.getElementById("successMessage").textContent = "";
+			});
+		});
+
+		const adviceButton = document.getElementById("adviceButton");
+		adviceButton.addEventListener("click", function() {
+			const result = document.getElementById("adviceResult");
+			const apiError = document.getElementById("apiError");
+			result.textContent = "Loading advice...";
+			apiError.textContent = "";
+
+			fetch("https://api.adviceslip.com/advice")
+				.then(function(response) {
+					if (!response.ok) throw new Error("Unable to get advice.");
+					return response.json();
+				})
+				.then(function(data) {
+					result.textContent = data.slip.advice;
+				})
+				.catch(function(error) {
+					result.textContent = "";
+					apiError.textContent = "Sorry, advice could not be loaded. Please try again.";
+					console.error(error);
+				});
+		});
+	</script>
+</body>
+</html>
